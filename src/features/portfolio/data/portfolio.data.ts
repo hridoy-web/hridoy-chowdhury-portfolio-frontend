@@ -71,8 +71,10 @@ export const JOURNEY_DATA: readonly JourneyItem[] = [
   },
   {
     id: "ph-level-1",
-    period: "Jan – Aug 2026",
-    dateTime: "2026-01/2026-08",
+    period: "Jan",
+    dateTime: "2026-01",
+    endPeriod: "Aug 2026",
+    endDateTime: "2026-08",
     title: "Completed Programming Hero Level-1",
     detail: "Full-Stack MERN & Next.js",
   },

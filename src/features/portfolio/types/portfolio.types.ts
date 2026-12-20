@@ -23,8 +23,20 @@ export interface JourneyItem {
   readonly id: string;
   readonly period: string;
   readonly dateTime?: string;
+  readonly endPeriod?: string;
+  readonly endDateTime?: string;
   readonly title: string;
   readonly detail: string;
+}
+
+export interface GitHubProof {
+  readonly handle: string;
+  readonly profileUrl: string;
+  readonly publicRepos: number | null;
+  readonly followers: number | null;
+  readonly statusLabel: string;
+  readonly activitySummary: string;
+  readonly isLive: boolean;
 }
 
 export interface DeliveryStep {

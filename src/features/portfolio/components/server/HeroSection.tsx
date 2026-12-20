@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { ResumeTriggerButton } from "@/components/layout/client/ResumeTriggerButton";
@@ -6,8 +7,11 @@ import { ROUTES } from "@/constants/routes";
 import { SITE_CONFIG } from "@/constants/site";
 import {
   getPortfolioProfile,
+  getPortraitAvailability,
   getResumeAvailability,
 } from "@/features/portfolio/services/portfolio.service";
+
+const PORTRAIT_SRC = "/images/portrait.webp";
 
 const socialLinks = [
   { label: "GitHub", href: SITE_CONFIG.socials.github },
@@ -16,9 +20,10 @@ const socialLinks = [
 ] as const;
 
 export async function HeroSection() {
-  const [profile, resumeAvailable] = await Promise.all([
+  const [profile, resumeAvailable, portraitAvailable] = await Promise.all([
     getPortfolioProfile(),
     getResumeAvailability(),
+    getPortraitAvailability(),
   ]);
 
   return (
@@ -42,7 +47,7 @@ export async function HeroSection() {
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link
               href={ROUTES.contact}
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-border-strong bg-accent px-6 text-center text-sm font-medium text-accent-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-border-strong bg-accent px-6 text-center text-sm font-medium text-accent-foreground outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
             >
               Discuss a Project / Hire Me
             </Link>
@@ -56,7 +61,7 @@ export async function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${link.label} profile (opens in a new tab)`}
-                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 font-mono text-sm text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 font-mono text-sm text-muted-foreground hover:text-foreground outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
                 >
                   {link.label}
                 </a>
@@ -65,21 +70,30 @@ export async function HeroSection() {
           </ul>
         </div>
 
-        <figure className="flex min-w-0 flex-col border border-border-strong bg-surface md:col-span-5">
-          <div
-            role="img"
-            aria-label="Monogram HC placeholder for portrait"
-            className="relative flex h-72 w-full items-center justify-center overflow-hidden md:aspect-[4/5] md:h-auto"
-          >
+        <figure className="flex min-w-0 flex-col overflow-hidden bg-surface ring-1 ring-border-strong md:col-span-5">
+          <div className="relative flex h-72 w-full items-center justify-center overflow-hidden bg-surface md:aspect-[4/5] md:h-auto">
+            {portraitAvailable ? (
+              <Image
+                src={PORTRAIT_SRC}
+                alt="Hridoy Chowdhury, Full-Stack Software Engineer"
+                fill
+                preload
+                fetchPriority="high"
+                sizes="(max-width: 768px) 100vw, 420px"
+                className="object-cover object-top"
+              />
+            ) : (
+              <span
+                role="img"
+                aria-label="Hridoy Chowdhury monogram"
+                className="font-display text-8xl font-extrabold tracking-tighter text-foreground md:text-9xl"
+              >
+                HC
+              </span>
+            )}
             <span
               aria-hidden="true"
-              className="font-display text-8xl font-extrabold tracking-tighter text-foreground md:text-9xl"
-            >
-              HC
-            </span>
-            <span
-              aria-hidden="true"
-              className="absolute right-4 bottom-4 size-3 rounded-full bg-accent"
+              className="pointer-events-none absolute right-4 bottom-4 z-10 size-3 rounded-full bg-accent ring-2 ring-surface"
             />
           </div>
           <figcaption className="border-t border-border-strong px-4 py-3 font-mono text-xs tracking-widest text-muted-foreground uppercase">

@@ -1,4 +1,4 @@
-import { access } from "node:fs/promises";
+import { stat } from "node:fs/promises";
 import path from "node:path";
 
 import { cacheLife, cacheTag } from "next/cache";
@@ -77,20 +77,32 @@ export async function getDeliveryProcess(): Promise<readonly DeliveryStep[]> {
   return DELIVERY_PROCESS_DATA;
 }
 
+const PORTRAIT_PATH = "/images/portrait.webp";
+
+async function hasPublicAsset(publicPath: string): Promise<boolean> {
+  const relativePath = publicPath.replace(/^\/+/, "");
+  const absolutePath = path.join(process.cwd(), "public", relativePath);
+
+  try {
+    const fileStats = await stat(absolutePath);
+    return fileStats.isFile() && fileStats.size > 0;
+  } catch {
+    return false;
+  }
+}
+
 export async function getResumeAvailability(): Promise<boolean> {
   "use cache";
   cacheLife("hours");
   cacheTag("profile");
+  return hasPublicAsset(SITE_CONFIG.resumePath);
+}
 
-  const relativePath = SITE_CONFIG.resumePath.replace(/^\/+/, "");
-  const absolutePath = path.join(process.cwd(), "public", relativePath);
-
-  try {
-    await access(absolutePath);
-    return true;
-  } catch {
-    return false;
-  }
+export async function getPortraitAvailability(): Promise<boolean> {
+  "use cache";
+  cacheLife("days");
+  cacheTag("profile");
+  return hasPublicAsset(PORTRAIT_PATH);
 }
 
 export async function getGitHubProof(): Promise<GitHubProof> {

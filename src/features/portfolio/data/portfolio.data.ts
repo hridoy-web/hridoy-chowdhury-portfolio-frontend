@@ -18,7 +18,7 @@ export const PROFILE_DATA: PortfolioProfile = {
     "I structure backends as modular layers: route, controller, service, repository, validation. On the relational side I design PostgreSQL schemas to 3NF and add indexes from actual query plans rather than guesses.",
     "I study BBA Honors in Management, which shapes how I scope work: every feature should justify its cost, protect margin and be explainable to a non-technical owner.",
   ],
-  availabilityLabel: "Open to roles and client projects",
+  availabilityLabel: "Open to Full-Stack Roles & Selected Client Projects",
   replyPromise: "Replies within 24 hours",
 } as const;
 
@@ -79,6 +79,7 @@ export const JOURNEY_DATA: readonly JourneyItem[] = [
   {
     id: "bba",
     period: "Ongoing",
+    dateTime: "2023",
     title: "BBA Honors in Management",
     detail: "Chattogram, Bangladesh",
   },

@@ -1,3 +1,4 @@
+import { ContactBannerSection } from "@/features/contact/components/server/ContactBannerSection";
 import { DeliveryProcessStrip } from "@/features/portfolio/components/server/DeliveryProcessStrip";
 import { HeroSection } from "@/features/portfolio/components/server/HeroSection";
 import { ProfileJourneySection } from "@/features/portfolio/components/server/ProfileJourneySection";
@@ -14,6 +15,7 @@ export default function HomePage() {
       <StackSection />
       <ProfileJourneySection />
       <DeliveryProcessStrip />
+      <ContactBannerSection />
     </>
   );
 }

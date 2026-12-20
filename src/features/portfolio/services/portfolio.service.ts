@@ -1,3 +1,6 @@
+import { access } from "node:fs/promises";
+import path from "node:path";
+
 import { cacheLife, cacheTag } from "next/cache";
 import { z } from "zod";
 
@@ -72,6 +75,22 @@ export async function getDeliveryProcess(): Promise<readonly DeliveryStep[]> {
   cacheLife("days");
   cacheTag("profile");
   return DELIVERY_PROCESS_DATA;
+}
+
+export async function getResumeAvailability(): Promise<boolean> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("profile");
+
+  const relativePath = SITE_CONFIG.resumePath.replace(/^\/+/, "");
+  const absolutePath = path.join(process.cwd(), "public", relativePath);
+
+  try {
+    await access(absolutePath);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export async function getGitHubProof(): Promise<GitHubProof> {

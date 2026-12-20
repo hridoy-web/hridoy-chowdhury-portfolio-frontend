@@ -4,7 +4,10 @@ import { ResumeTriggerButton } from "@/components/layout/client/ResumeTriggerBut
 import { StatusBadge } from "@/components/shared/server/StatusBadge";
 import { ROUTES } from "@/constants/routes";
 import { SITE_CONFIG } from "@/constants/site";
-import { getPortfolioProfile } from "@/features/portfolio/services/portfolio.service";
+import {
+  getPortfolioProfile,
+  getResumeAvailability,
+} from "@/features/portfolio/services/portfolio.service";
 
 const socialLinks = [
   { label: "GitHub", href: SITE_CONFIG.socials.github },
@@ -13,7 +16,10 @@ const socialLinks = [
 ] as const;
 
 export async function HeroSection() {
-  const profile = await getPortfolioProfile();
+  const [profile, resumeAvailable] = await Promise.all([
+    getPortfolioProfile(),
+    getResumeAvailability(),
+  ]);
 
   return (
     <section
@@ -40,7 +46,7 @@ export async function HeroSection() {
             >
               Discuss a Project / Hire Me
             </Link>
-            <ResumeTriggerButton className="min-h-12 px-6" />
+            <ResumeTriggerButton resumeAvailable={resumeAvailable} className="min-h-12 px-6" />
           </div>
           <ul className="flex flex-wrap items-center gap-x-1">
             {socialLinks.map((link) => (

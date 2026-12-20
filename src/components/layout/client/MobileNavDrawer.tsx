@@ -3,7 +3,6 @@
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { toast } from "sonner";
 
 import { ResumeTriggerButton } from "@/components/layout/client/ResumeTriggerButton";
 import {
@@ -14,24 +13,15 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { ROUTES } from "@/constants/routes";
 import { PRIMARY_NAV } from "@/constants/navigation";
-import { SITE_CONFIG } from "@/constants/site";
+import { ROUTES } from "@/constants/routes";
+import { CopyEmailButton } from "@/features/contact/components/client/CopyEmailButton";
 
 const focusRing =
-  "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2";
+  "outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2";
 
-export function MobileNavDrawer() {
+export function MobileNavDrawer({ resumeAvailable = false }: { resumeAvailable?: boolean }) {
   const [open, setOpen] = useState(false);
-
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(SITE_CONFIG.email);
-      toast.success("Email copied to clipboard");
-    } catch {
-      toast.error("Copy failed. Please copy the address manually.");
-    }
-  }
 
   return (
     <div className="flex items-center gap-2 md:hidden">
@@ -86,14 +76,8 @@ export function MobileNavDrawer() {
             ))}
           </nav>
           <div className="grid gap-3 border-t border-border p-4">
-            <ResumeTriggerButton className="min-h-12 w-full" />
-            <button
-              type="button"
-              onClick={copyEmail}
-              className={`inline-flex min-h-12 w-full items-center justify-center rounded-full border border-border-strong px-5 text-sm font-medium text-foreground hover:bg-surface ${focusRing}`}
-            >
-              Copy Email
-            </button>
+            <ResumeTriggerButton resumeAvailable={resumeAvailable} className="min-h-12 w-full" />
+            <CopyEmailButton className="min-h-12 w-full" />
           </div>
         </DialogContent>
       </Dialog>

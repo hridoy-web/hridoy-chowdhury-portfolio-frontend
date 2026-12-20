@@ -5,10 +5,13 @@ import { ResumeTriggerButton } from "@/components/layout/client/ResumeTriggerBut
 import { ThemeToggle } from "@/components/layout/client/ThemeToggle";
 import { PRIMARY_NAV } from "@/constants/navigation";
 import { ROUTES } from "@/constants/routes";
+import { getResumeAvailability } from "@/features/portfolio/services/portfolio.service";
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const resumeAvailable = await getResumeAvailability();
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-xs">
       <div className="mx-auto flex min-h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 md:px-8">
         <Link
           href={ROUTES.home}
@@ -37,11 +40,11 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-          <ResumeTriggerButton />
+          <ResumeTriggerButton resumeAvailable={resumeAvailable} />
           <ThemeToggle />
         </div>
 
-        <MobileNavDrawer />
+        <MobileNavDrawer resumeAvailable={resumeAvailable} />
       </div>
     </header>
   );

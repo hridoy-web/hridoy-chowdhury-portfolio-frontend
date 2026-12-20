@@ -1,67 +1,60 @@
 "use client";
 
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { SITE_CONFIG } from "@/constants/site";
+import dynamic from "next/dynamic";
+import { useState } from "react";
+
 import { cn } from "@/lib/utils";
+
+const ResumePreviewModal = dynamic(
+  () =>
+    import("@/features/portfolio/components/client/ResumePreviewModal").then(
+      (mod) => mod.ResumePreviewModal,
+    ),
+  { ssr: false },
+);
 
 type ResumeTriggerButtonProps = {
   label?: string;
+  resumeAvailable?: boolean;
   className?: string;
 };
 
 export function ResumeTriggerButton({
   label = "View Resume",
+  resumeAvailable = false,
   className,
 }: ResumeTriggerButtonProps) {
-  const mailto = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent("Resume request")}`;
+  const [open, setOpen] = useState(false);
+  const [hasLoadedModal, setHasLoadedModal] = useState(false);
+
+  function handleOpen() {
+    setHasLoadedModal(true);
+    setOpen(true);
+  }
 
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <button
-          type="button"
-          className={cn(
-            "inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-transparent px-5 text-sm font-medium text-foreground hover:bg-surface focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2",
-            className,
-          )}
-        >
-          {label}
-        </button>
-      </DialogTrigger>
-      <DialogContent showCloseButton={false} className="gap-5 p-6 sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle className="text-lg font-semibold">Resume</DialogTitle>
-          <DialogDescription>
-            The inline resume preview is being prepared. Request the latest PDF by email and
-            you will get a reply within 24 hours.
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter className="flex-col gap-3 sm:flex-col">
-          <a
-            href={mailto}
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-border-strong bg-accent px-5 text-sm font-medium text-accent-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
-          >
-            Request resume by email
-          </a>
-          <DialogClose asChild>
-            <button
-              type="button"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong px-5 text-sm font-medium text-foreground hover:bg-surface focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
-            >
-              Close
-            </button>
-          </DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <>
+      <button
+        type="button"
+        data-slot="resume-trigger-button"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={handleOpen}
+        className={cn(
+          "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border-strong bg-transparent px-5 text-sm font-medium text-foreground transition-colors hover:bg-surface outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2",
+          className,
+        )}
+      >
+        {label}
+      </button>
+
+      {hasLoadedModal ? (
+        <ResumePreviewModal
+          open={open}
+          onOpenChange={setOpen}
+          resumeAvailable={resumeAvailable}
+        />
+      ) : null}
+    </>
   );
 }

@@ -29,7 +29,7 @@ export function CaseStudyHero({ project }: { project: ProjectCaseStudy }) {
           <li aria-hidden="true">/</li>
           <li>
             <Link href="/#projects" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
-              Back to Work
+              Work
             </Link>
           </li>
           <li aria-hidden="true">/</li>
@@ -106,8 +106,7 @@ export function CaseStudyHero({ project }: { project: ProjectCaseStudy }) {
           <p className="font-mono text-xs text-muted-foreground uppercase">Private Repo</p>
           <p className="text-sm text-pretty text-foreground">
             {project.privateRepoNote ??
-              "This is a commercial production codebase, so the repository stays private."}{" "}
-            The architecture below documents how it works instead.
+              "Commercial codebase, kept private. The architecture breakdown below documents how the core flow works."}
           </p>
           <a href="#architecture" className={cn(LINK_BASE, "min-h-11 w-fit bg-surface text-foreground")}>
             Jump to Architecture

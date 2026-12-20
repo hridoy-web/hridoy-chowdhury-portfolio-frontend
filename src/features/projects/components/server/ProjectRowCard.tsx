@@ -1,27 +1,12 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 
 import { StatusBadge } from "@/components/shared/server/StatusBadge";
-import { FlexuraPreview } from "@/features/projects/components/client/FlexuraPreview";
-import { PrepareJobPreview } from "@/features/projects/components/client/PrepareJobPreview";
-import { KineFelenPreview } from "@/features/projects/components/server/KineFelenPreview";
+import { ProjectPreview } from "@/features/projects/components/server/ProjectPreview";
 import type { ProjectCaseStudy } from "@/features/projects/types/projects.types";
 import { cn } from "@/lib/utils";
 
 const BUTTON_BASE =
   "inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong px-5 text-sm font-medium outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2";
-
-function ProjectPreview({ slug }: { slug: string }) {
-  switch (slug) {
-    case "kinefelen":
-      return <KineFelenPreview />;
-    case "preparejob":
-      return <PrepareJobPreview />;
-    case "flexura":
-      return <FlexuraPreview />;
-    default:
-      return null;
-  }
-}
 
 function getSourceUrl(project: ProjectCaseStudy) {
   return project.frontendRepoUrl ?? project.backendRepoUrl;
@@ -42,7 +27,7 @@ export function ProjectRowCard({ project }: { project: ProjectCaseStudy }) {
     >
       <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
         <header className="flex flex-wrap items-center gap-x-4 gap-y-3">
-          <span aria-hidden="true" className="font-mono text-4xl font-bold text-muted-foreground">
+          <span aria-hidden="true" className="font-mono text-5xl font-bold text-transparent [-webkit-text-stroke:1.5px_var(--border-strong)]">
             {project.index}
           </span>
           <h3
@@ -142,3 +127,4 @@ export function ProjectRowCard({ project }: { project: ProjectCaseStudy }) {
     </article>
   );
 }
+

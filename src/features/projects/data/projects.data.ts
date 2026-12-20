@@ -113,7 +113,7 @@ export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
       code: KINEFELEN_SNIPPET,
     },
     seo: {
-      title: "KineFelen Case Study: Custom Next.js E-Commerce",
+      title: "KineFelen Case Study: Custom Next.js E-Commerce Build",
       description:
         "How Hridoy Chowdhury built KineFelen, a custom Next.js and Express e-commerce platform with zero-trust COD pricing, atomic stock and 512MB RAM hardening.",
       keywords: [
@@ -187,9 +187,9 @@ export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
       "Unbounded uploads: constrained file type and size in the Multer layer before sending to Cloudinary.",
     ],
     seo: {
-      title: "PrepareJob Case Study: Interview Prep Platform",
+      title: "PrepareJob Case Study: Full-Stack Interview Platform",
       description:
-        "Case study of PrepareJob, a full-stack TypeScript interview platform built with Next.js, Express, MongoDB and BetterAuth by a six-member team led by Hridoy Chowdhury.",
+        "Case study of PrepareJob, a full-stack TypeScript interview platform on Next.js, Express, MongoDB and BetterAuth, led by Hridoy Chowdhury.",
       keywords: [
         "Full-Stack TypeScript interview platform",
         "Next.js Express MongoDB BetterAuth",
@@ -252,9 +252,9 @@ export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
       "Duplicate or missed billing events: reconciled subscription state from Stripe data instead of trusting the client redirect.",
     ],
     seo: {
-      title: "Flexura Case Study: Multi-Role Gym Dashboard",
+      title: "Flexura Case Study: Multi-Role RBAC Fitness Dashboard",
       description:
-        "Case study of Flexura, a multi-role RBAC Next.js dashboard with Stripe subscription billing, class approvals and soft-block payment integrity on Express and MongoDB.",
+        "Case study of Flexura, a multi-role RBAC Next.js dashboard with Stripe subscription billing, class approvals and soft-block payment integrity.",
       keywords: [
         "Multi-role RBAC Next.js dashboard",
         "Stripe subscription soft-block Express MongoDB",

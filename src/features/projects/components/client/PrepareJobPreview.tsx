@@ -1,8 +1,7 @@
-﻿"use client";
+"use client";
 
 import { useState, useTransition } from "react";
 
-import { BrowserFrame } from "@/features/projects/components/server/BrowserFrame";
 import { cn } from "@/lib/utils";
 
 const VIEWS = {
@@ -26,7 +25,7 @@ export function PrepareJobPreview() {
   const [isPending, startTransition] = useTransition();
 
   return (
-    <BrowserFrame address="preparejob.vercel.app/questions" label="PrepareJob answer preview">
+    <>
       <div className="flex items-center justify-between gap-3">
         <p className="min-w-0 truncate font-mono text-xs text-muted-foreground">
           15+ stacks · Next.js App Router
@@ -69,6 +68,7 @@ export function PrepareJobPreview() {
         <p className="font-mono text-xs text-muted-foreground">Q: How does routing work?</p>
         <p className="mt-2 text-pretty">{VIEWS[view].answer}</p>
       </div>
-    </BrowserFrame>
+    </>
   );
 }
+

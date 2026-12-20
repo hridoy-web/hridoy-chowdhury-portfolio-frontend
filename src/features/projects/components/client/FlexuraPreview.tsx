@@ -1,8 +1,7 @@
-﻿"use client";
+"use client";
 
 import { useState, useTransition } from "react";
 
-import { BrowserFrame } from "@/features/projects/components/server/BrowserFrame";
 import { cn } from "@/lib/utils";
 
 const ROLES = {
@@ -32,7 +31,7 @@ export function FlexuraPreview() {
   const current = ROLES[role];
 
   return (
-    <BrowserFrame address="flexura.app/dashboard" label="Flexura role-based dashboard preview">
+    <>
       <div role="tablist" aria-label="Dashboard role" className="grid grid-cols-3 gap-2">
         {ROLE_KEYS.map((key) => (
           <button
@@ -70,6 +69,7 @@ export function FlexuraPreview() {
         <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-status-live" />
         <span className="min-w-0 truncate">Soft-Block · Audit trail kept</span>
       </p>
-    </BrowserFrame>
+    </>
   );
 }
+

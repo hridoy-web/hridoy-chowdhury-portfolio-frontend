@@ -1,5 +1,3 @@
-﻿import { BrowserFrame } from "@/features/projects/components/server/BrowserFrame";
-
 const PRICING_ROWS = [
   { key: "Dhaka, 1 unit", value: "70 BDT" },
   { key: "Outside Dhaka, 1 unit", value: "130 BDT" },
@@ -8,7 +6,7 @@ const PRICING_ROWS = [
 
 export function KineFelenPreview() {
   return (
-    <BrowserFrame address="kinefelen.com/checkout" label="KineFelen order pipeline preview">
+    <>
       <div className="flex flex-col gap-2">
         <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
           Zero-Trust Server Pricing
@@ -34,6 +32,7 @@ export function KineFelenPreview() {
         <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-status-live" />
         <span className="min-w-0 truncate">Meta CAPI · 200 OK</span>
       </p>
-    </BrowserFrame>
+    </>
   );
 }
+

@@ -30,6 +30,8 @@ const mono = JetBrains_Mono({
 const DESCRIPTION =
   "Hridoy Chowdhury is a full-stack TypeScript and Next.js software engineer in Chattogram, Bangladesh, building Node.js, Express, PostgreSQL and MongoDB products.";
 
+const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim() || undefined;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
@@ -37,6 +39,7 @@ export const metadata: Metadata = {
     template: "%s | Hridoy Chowdhury",
   },
   description: DESCRIPTION,
+  manifest: "/site.webmanifest",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -52,9 +55,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     creator: "@hridoyChyWebDev",
   },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION,
-  },
+  ...(GSC_VERIFICATION
+    ? {
+        verification: {
+          google: GSC_VERIFICATION,
+        },
+      }
+    : {}),
   robots: {
     index: true,
     follow: true,

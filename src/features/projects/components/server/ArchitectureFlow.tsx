@@ -36,7 +36,9 @@ export function ArchitectureFlow({ project }: { project: ProjectCaseStudy }) {
               <span aria-hidden="true" className="shrink-0 font-mono text-sm text-muted-foreground">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <p className="min-w-0 text-sm text-pretty text-foreground">{item}</p>
+              <p className="min-w-0 max-w-prose text-sm leading-relaxed text-pretty text-foreground">
+                {item}
+              </p>
             </li>
           ))}
         </ol>

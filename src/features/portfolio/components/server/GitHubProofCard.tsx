@@ -51,7 +51,7 @@ export async function GitHubProofCard() {
         </span>
       </div>
 
-      <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
+      <p className="max-w-prose text-sm leading-relaxed text-pretty text-muted-foreground">
         {proof.activitySummary}
       </p>
 
@@ -60,7 +60,7 @@ export async function GitHubProofCard() {
           href={proof.profileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-full border border-border-strong bg-background px-4 font-mono text-xs font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
+          className="inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-full border border-border-strong bg-background px-4 font-mono text-xs font-medium text-foreground transition-colors hover:border-foreground/80 hover:bg-surface outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
         >
           <span>View GitHub Profile</span>
           <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />

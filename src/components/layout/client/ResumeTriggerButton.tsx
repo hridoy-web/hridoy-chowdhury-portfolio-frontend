@@ -41,7 +41,7 @@ export function ResumeTriggerButton({
         aria-expanded={open}
         onClick={handleOpen}
         className={cn(
-          "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border-strong bg-transparent px-5 text-sm font-medium text-foreground transition-colors hover:bg-surface outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2",
+          "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border-strong bg-transparent px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/80 hover:bg-surface outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2",
           className,
         )}
       >

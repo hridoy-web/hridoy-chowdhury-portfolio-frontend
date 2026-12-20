@@ -96,13 +96,15 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               </h2>
               <p
                 data-slot="direct-answer"
-                className="border-l-2 border-accent pl-4 text-base text-pretty text-foreground"
+                className="max-w-prose border-l-2 border-accent pl-4 text-base leading-relaxed text-pretty text-foreground"
               >
                 {project.geoDirectAnswer}
               </p>
               <div className="flex flex-col gap-2">
                 <h3 className="font-mono text-xs text-muted-foreground uppercase">Business Value</h3>
-                <p className="text-sm text-pretty text-foreground">{project.businessValue}</p>
+                <p className="max-w-prose text-sm leading-relaxed text-pretty text-foreground">
+                  {project.businessValue}
+                </p>
               </div>
             </div>
             <div className="min-w-0 lg:col-span-5">

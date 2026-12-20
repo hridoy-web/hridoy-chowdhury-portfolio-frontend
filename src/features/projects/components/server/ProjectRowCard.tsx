@@ -6,7 +6,10 @@ import type { ProjectCaseStudy } from "@/features/projects/types/projects.types"
 import { cn } from "@/lib/utils";
 
 const BUTTON_BASE =
-  "inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong px-5 text-sm font-medium outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2";
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border-strong px-5 text-sm font-medium transition-colors outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2";
+
+const SECONDARY_BUTTON =
+  "bg-transparent text-foreground hover:border-foreground/80 hover:bg-surface";
 
 function getSourceUrl(project: ProjectCaseStudy) {
   return project.frontendRepoUrl ?? project.backendRepoUrl;
@@ -39,7 +42,9 @@ export function ProjectRowCard({ project }: { project: ProjectCaseStudy }) {
           <StatusBadge live>{project.statusBadge}</StatusBadge>
         </header>
 
-        <p className="max-w-2xl text-base text-pretty text-foreground">{project.oneLineImpact}</p>
+        <p className="max-w-prose text-base leading-relaxed text-pretty text-foreground">
+          {project.oneLineImpact}
+        </p>
 
         <ol
           aria-label="Architecture pipeline"
@@ -59,11 +64,11 @@ export function ProjectRowCard({ project }: { project: ProjectCaseStudy }) {
           ))}
         </ol>
 
-        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-5 sm:grid-cols-3">
           {details.map((item) => (
             <div key={item.key} className="flex min-w-0 flex-col gap-1.5">
               <dt className="font-mono text-xs text-muted-foreground uppercase">{item.key}</dt>
-              <dd className="text-sm text-pretty text-foreground">{item.value}</dd>
+              <dd className="text-sm leading-relaxed text-pretty text-foreground">{item.value}</dd>
             </div>
           ))}
         </dl>
@@ -91,7 +96,7 @@ export function ProjectRowCard({ project }: { project: ProjectCaseStudy }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(BUTTON_BASE, "bg-surface text-foreground")}
+              className={cn(BUTTON_BASE, SECONDARY_BUTTON)}
             >
               Live Demo
               <span className="sr-only"> (opens in new tab)</span>
@@ -101,7 +106,8 @@ export function ProjectRowCard({ project }: { project: ProjectCaseStudy }) {
                 href={`/work/${project.slug}#architecture`}
                 className={cn(
                   BUTTON_BASE,
-                  "bg-surface px-3 text-center font-mono text-xs text-pretty text-foreground",
+                  SECONDARY_BUTTON,
+                  "px-3 text-center font-mono text-xs text-pretty",
                 )}
               >
                 Private Repo · Architecture Inside
@@ -111,7 +117,7 @@ export function ProjectRowCard({ project }: { project: ProjectCaseStudy }) {
                 href={sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(BUTTON_BASE, "bg-surface text-foreground")}
+                className={cn(BUTTON_BASE, SECONDARY_BUTTON)}
               >
                 Source Code
                 <span className="sr-only"> (opens in new tab)</span>

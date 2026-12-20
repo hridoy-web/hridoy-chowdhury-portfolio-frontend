@@ -6,7 +6,10 @@ import type { ProjectCaseStudy } from "@/features/projects/types/projects.types"
 import { cn } from "@/lib/utils";
 
 const LINK_BASE =
-  "inline-flex items-center justify-center rounded-full border border-border-strong px-5 text-sm font-medium outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2";
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border-strong px-5 text-sm font-medium transition-colors outline-hidden focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2";
+
+const SECONDARY_LINK =
+  "bg-transparent text-foreground hover:border-foreground/80 hover:bg-surface";
 
 export function CaseStudyHero({ project }: { project: ProjectCaseStudy }) {
   const isPrivate = project.repoVisibility === "private";
@@ -49,13 +52,17 @@ export function CaseStudyHero({ project }: { project: ProjectCaseStudy }) {
       <h1 className="text-4xl font-bold tracking-tight text-balance text-foreground md:text-6xl">
         {project.title}
       </h1>
-      <p className="max-w-3xl text-lg text-pretty text-foreground">{project.oneLineImpact}</p>
+      <p className="max-w-prose text-lg leading-relaxed text-pretty text-foreground">
+        {project.oneLineImpact}
+      </p>
 
       <dl className="grid grid-cols-1 gap-px border border-border-strong bg-border-strong sm:grid-cols-2 lg:grid-cols-4">
         {meta.map((item) => (
           <div key={item.key} className="flex min-w-0 flex-col gap-1.5 bg-surface p-4">
             <dt className="font-mono text-xs text-muted-foreground uppercase">{item.key}</dt>
-            <dd className="text-sm text-pretty wrap-break-word text-foreground">{item.value}</dd>
+            <dd className="text-sm leading-relaxed text-pretty wrap-break-word text-foreground">
+              {item.value}
+            </dd>
           </div>
         ))}
       </dl>
@@ -77,7 +84,7 @@ export function CaseStudyHero({ project }: { project: ProjectCaseStudy }) {
                 href={project.frontendRepoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(LINK_BASE, "min-h-11 bg-surface text-foreground")}
+                className={cn(LINK_BASE, SECONDARY_LINK)}
               >
                 Frontend Repo
                 <span className="sr-only"> (opens in new tab)</span>
@@ -88,7 +95,7 @@ export function CaseStudyHero({ project }: { project: ProjectCaseStudy }) {
                 href={project.backendRepoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(LINK_BASE, "min-h-11 bg-surface text-foreground")}
+                className={cn(LINK_BASE, SECONDARY_LINK)}
               >
                 Backend Repo
                 <span className="sr-only"> (opens in new tab)</span>
@@ -104,11 +111,17 @@ export function CaseStudyHero({ project }: { project: ProjectCaseStudy }) {
           className="flex max-w-3xl flex-col gap-3 rounded-xl border border-border-strong bg-surface p-5"
         >
           <p className="font-mono text-xs text-muted-foreground uppercase">Private Repo</p>
-          <p className="text-sm text-pretty text-foreground">
+          <p className="max-w-prose text-sm leading-relaxed text-pretty text-foreground">
             {project.privateRepoNote ??
               "Commercial codebase, kept private. The architecture breakdown below documents how the core flow works."}
           </p>
-          <a href="#architecture" className={cn(LINK_BASE, "min-h-11 w-fit bg-surface text-foreground")}>
+          <a
+            href="#architecture"
+            className={cn(
+              LINK_BASE,
+              "w-fit bg-background text-foreground hover:border-foreground/80 hover:bg-surface",
+            )}
+          >
             Jump to Architecture
           </a>
         </aside>

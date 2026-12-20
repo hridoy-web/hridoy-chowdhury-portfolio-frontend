@@ -21,8 +21,14 @@ export function ChallengeCallout({ project }: { project: ProjectCaseStudy }) {
           const { broke, fix } = splitItem(item);
           return (
             <li key={item} className="flex min-w-0 flex-col gap-1 border-t border-border pt-4">
-              <p className="text-sm font-medium text-pretty text-foreground">{broke}</p>
-              {fix ? <p className="text-sm text-pretty text-muted-foreground">{fix}</p> : null}
+              <p className="max-w-prose text-sm leading-relaxed font-medium text-pretty text-foreground">
+                {broke}
+              </p>
+              {fix ? (
+                <p className="max-w-prose text-sm leading-relaxed text-pretty text-muted-foreground">
+                  {fix}
+                </p>
+              ) : null}
             </li>
           );
         })}

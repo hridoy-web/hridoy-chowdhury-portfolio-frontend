@@ -32,11 +32,11 @@ export async function ProfileJourneySection() {
 
       <div className="grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="flex min-w-0 flex-col gap-6 lg:col-span-6">
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-5">
             {profile.aboutParagraphs.map((paragraph) => (
               <p
                 key={paragraph}
-                className="text-base leading-relaxed text-pretty text-foreground"
+                className="max-w-prose text-base leading-relaxed text-pretty text-foreground"
               >
                 {paragraph}
               </p>
@@ -71,7 +71,7 @@ export async function ProfileJourneySection() {
                 <h3 className="text-base font-semibold tracking-tight text-foreground md:text-lg">
                   {item.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
+                <p className="max-w-prose text-sm leading-relaxed text-pretty text-muted-foreground">
                   {item.detail}
                 </p>
               </li>

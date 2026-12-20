@@ -16,7 +16,7 @@ type CopyEmailButtonProps = {
 
 const VARIANT_CLASSES = {
   surface:
-    "border-border-strong bg-transparent text-foreground hover:bg-surface focus-visible:ring-foreground",
+    "border-border-strong bg-transparent text-foreground hover:border-foreground/80 hover:bg-surface focus-visible:ring-foreground",
   "on-accent":
     "border-accent-foreground/45 bg-transparent text-accent-foreground hover:bg-accent-foreground/10 focus-visible:ring-accent-foreground",
 } as const;
